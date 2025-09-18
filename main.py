@@ -46,10 +46,14 @@ def main():
             sprite.draw(screen)
         
         for eachroid in asteroids:
-            print(eachroid)
+            #print(eachroid)
             if eachroid.is_collision(player):
                 print("Game over man") 
                 return
+            for shot in shots:
+                if eachroid.is_collision(shot):
+                    shot.kill()
+                    eachroid.split()
 
 
 
